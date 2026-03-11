@@ -1,0 +1,5 @@
+# Kafka SSL/mTLS Certificates
+# Place the following files here:
+# - ca.pem       : CA certificate
+# - client.crt   : Client certificate
+# - client.key   : Client private key

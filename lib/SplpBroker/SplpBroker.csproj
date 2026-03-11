@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net6.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageId>SplpBroker</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>SPLP Team</Authors>
+    <Company>SPLP</Company>
+    <Product>SplpBroker</Product>
+    <Description>SPLP Broker Library for .NET - Kafka messaging with encryption, tracing, and resilience patterns</Description>
+    <PackageDescription>A comprehensive .NET library for SPLP messaging over Kafka with built-in asymmetric encryption via Seal API, OpenTelemetry distributed tracing, circuit breaker, retry patterns, and security sanitization.</PackageDescription>
+    <PackageTags>kafka;messaging;encryption;tracing;circuit-breaker;retry;splp;microservices</PackageTags>
+    <PackageOutputPath>.\nupkgs</PackageOutputPath>
+    <RepositoryUrl>https://github.com/splp/splp-broker-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial release with Kafka wrapper, JSON encryption, tracing, circuit breaker, retry manager, and sanitization utilities.</PackageReleaseNotes>
+    <Copyright>Copyright (c) 2024 SPLP Team</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" Version="2.3.0" />
+    <PackageReference Include="OpenTelemetry" Version="1.7.0" />
+    <PackageReference Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.7.0" />
+    <PackageReference Include="OpenTelemetry.Extensions.Hosting" Version="1.7.0" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net6.0'">
+    <PackageReference Include="System.Text.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="8.0.0" />
+  </ItemGroup>
+
+</Project>
